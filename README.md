@@ -34,22 +34,6 @@ androidApp/src/main/kotlin/com/example/drinkinventory/android/
   DrinkApp.kt  AppContainer (manual DI)
 ```
 
-## Build & run
-Requirements: a recent Android Studio (2025.1.3 or newer, for AGP 8.13) with JDK 17+ (the bundled JBR works) and Android SDK 36. You need a **physical Android phone** (API 24+) with a camera. An emulator also works if you set its back camera to *VirtualScene* or *Webcam*.
-
-**Android Studio:** open the folder, wait for Gradle sync, choose the `androidApp` run configuration and press Run.
-
-**Command line (Windows):**
-```bash
-set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
-gradlew :androidApp:installDebug          # build + install on the connected device
-gradlew :shared:testDebugUnitTest         # validation / item-code unit tests
-gradlew :androidApp:connectedDebugAndroidTest   # demo script against real Room (needs a device)
-```
-On macOS or Linux, use `./gradlew` and `export JAVA_HOME=...`.
-
-The APK is created at `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
-
 ## Quick demo (testing QR scan)
 You need a second screen (another phone or laptop) to display the QR code while your phone scans it.
 
