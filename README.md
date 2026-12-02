@@ -34,12 +34,24 @@ androidApp/src/main/kotlin/com/example/drinkinventory/android/
   DrinkApp.kt  AppContainer (manual DI)
 ```
 
-## Quick demo (testing QR scan)
-You need a second screen (another phone or laptop) to display the QR code while your phone scans it.
+## Build & run
+- **Requirements:** Android Studio with JDK 17+, Android SDK 36, and a physical Android device (API 24+) with a camera (or an emulator with a VirtualScene/Webcam camera).
+- **Android Studio:** Open the project folder, wait for Gradle sync, select `androidApp`, and click **Run**.
+- **Command line (Windows):**
+  ```bash
+  gradlew :androidApp:installDebug                # Build and install on a connected device
+  gradlew :shared:testDebugUnitTest               # Run shared unit tests
+  gradlew :androidApp:connectedDebugAndroidTest   # Run PickupFlowTest against Room on a device
+  ```
+  *(Use `./gradlew` on macOS or Linux.)*
 
-1. **Add a drink:** In **Add Drink**, enter Name `Cola`, Item ID `COLA-500`, Price `40`, HSN `0402`, Quantity `2`, and tap **Add Drink** (creates code `0402:COLA-500`).
-2. **Show the QR code:** Open **Inventory**, tap **QR** on the Cola card, and display that QR code on a second screen (for example, via screenshot).
-3. **Scan to pick up:** Open **Scan QR**, allow camera permission, and scan the code. Each scan plays a beep, reduces stock by 1, and pauses until you tap **Scan next**.
-4. **Check results & history:** Scanning when stock reaches `0` shows **Out of stock** without changing data; **Pickup History** lists every pickup newest first.
+## Steps to test QR scanning
+Display the QR code on a second screen (another phone or laptop) so your phone's camera can scan it.
 
-For automated verification on a connected device, `PickupFlowTest` exercises the full inventory and pickup flow against Room.
+1. **Add a drink (2 units):** Open **Add Drink**, enter Name `Cola`, Item ID `COLA-500`, Price `40`, HSN `0402`, Quantity `2`, and tap **Add Drink** (creates code `0402:COLA-500`).
+2. **Generate its QR code:** Open **Inventory**, confirm stock shows **2**, tap **QR** on the Cola card, and display that QR code on a second screen (e.g., via screenshot).
+3. **Scan twice (2 → 1 → 0):** Open **Scan QR**, allow camera permission, and scan the code. Stock drops to **1**. Tap **Scan next** and scan again—stock drops to **0**.
+4. **Verify pickup history:** Open **Pickup History** and confirm there are **exactly 2 records**, newest first.
+5. **Third scan (out of stock):** Return to **Scan QR**, tap **Scan next**, and scan the same code a third time. Verify it shows **Out of stock** and stock/history do not change.
+6. **Unknown QR code:** Scan a QR code not in inventory (for example, `9999:UNKNOWN`). Verify it shows **Unknown item** and stock/history stay unchanged.
+7. **Persistence after restart:** Close the app completely from Recents (or run `adb shell am force-stop com.example.drinkinventory`) and reopen it. Verify stock is still **0** and **Pickup History** still contains the **2 records**.
